@@ -1,0 +1,1322 @@
+============ AGV-01   |   E2   |   Aleatoria   |   Semilla 42 ============
+Hasta 100 pasos | Inicio (0, 0) | Recogida (2, 1) | Despacho (8, 5)
+Progreso = 0,25 x (distancia anterior - distancia posterior).
+Recompensa = coste + progreso + penalización + recogida + entrega.
+Retorno = suma de las recompensas, sin descuento.
+Archivos en resultados/   |   20261229_224952_629394_E2_42
+Vista de consola: TABLA   |   Registro completo en resultados/
+Distancia en celdas antes y después. Bono por recogida o entrega. Retorno = suma de recompensas.
+Cada dirección tiene un 25 % de probabilidad, incluso si está bloqueada.
+
+============= E2   |   PASO 001/100   |   NORTE   |   DESVÍO =============
+Posición (0, 0) -> (0, 1) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           No
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO    0,00 + (-0,35) = -0,35
+
+============= E2   |   PASO 002/100   |   NORTE   |   DESVÍO =============
+Posición (0, 1) -> (0, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO   -0,35 + (-0,35) = -0,70
+
+============== E2   |   PASO 003/100   |   SUR   |   AVANCE ==============
+Posición (0, 2) -> (0, 1) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO   -0,70 + (+0,15) = -0,55
+
+============= E2   |   PASO 004/100   |   ESTE   |   BLOQUEO =============
+Posición (0, 1) -> (0, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO   -0,55 + (-2,10) = -2,65
+
+============= E2   |   PASO 005/100   |   ESTE   |   BLOQUEO =============
+Posición (0, 1) -> (0, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO   -2,65 + (-2,10) = -4,75
+
+============= E2   |   PASO 006/100   |   ESTE   |   BLOQUEO =============
+Posición (0, 1) -> (0, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO   -4,75 + (-2,10) = -6,85
+
+============= E2   |   PASO 007/100   |   NORTE   |   DESVÍO =============
+Posición (0, 1) -> (0, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO   -6,85 + (-0,35) = -7,20
+
+============= E2   |   PASO 008/100   |   NORTE   |   AVANCE =============
+Posición (0, 2) -> (0, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO   -7,20 + (+0,15) = -7,05
+
+============ E2   |   PASO 009/100   |   OESTE   |   BLOQUEO =============
+Posición (0, 3) -> (0, 3) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (-1, 3). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO   -7,05 + (-2,10) = -9,15
+
+============= E2   |   PASO 010/100   |   NORTE   |   DESVÍO =============
+Posición (0, 3) -> (0, 4) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO   -9,15 + (-0,35) = -9,50
+
+============= E2   |   PASO 011/100   |   NORTE   |   DESVÍO =============
+Posición (0, 4) -> (0, 5) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO   -9,50 + (-0,35) = -9,85
+
+============= E2   |   PASO 012/100   |   NORTE   |   DESVÍO =============
+Posición (0, 5) -> (0, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (6 - 7) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO   -9,85 + (-0,35) = -10,20
+
+============= E2   |   PASO 013/100   |   ESTE   |   AVANCE ==============
+Posición (0, 6) -> (1, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           No
+Progreso = 0,25 x (7 - 6) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -10,20 + (+0,15) = -10,05
+
+============= E2   |   PASO 014/100   |   ESTE   |   AVANCE ==============
+Posición (1, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -10,05 + (+0,15) = -9,90
+
+============ E2   |   PASO 015/100   |   NORTE   |   BLOQUEO =============
+Posición (2, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (2, 7). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO   -9,90 + (-2,10) = -12,00
+
+============= E2   |   PASO 016/100   |   ESTE   |   DESVÍO ==============
+Posición (2, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -12,00 + (-0,35) = -12,35
+
+============= E2   |   PASO 017/100   |   OESTE   |   AVANCE =============
+Posición (3, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,35 + (+0,15) = -12,20
+
+============= E2   |   PASO 018/100   |   ESTE   |   DESVÍO ==============
+Posición (2, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -12,20 + (-0,35) = -12,55
+
+============= E2   |   PASO 019/100   |   OESTE   |   AVANCE =============
+Posición (3, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,55 + (+0,15) = -12,40
+
+============== E2   |   PASO 020/100   |   SUR   |   AVANCE ==============
+Posición (2, 6) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,40 + (+0,15) = -12,25
+
+============= E2   |   PASO 021/100   |   NORTE   |   DESVÍO =============
+Posición (2, 5) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -12,25 + (-0,35) = -12,60
+
+============= E2   |   PASO 022/100   |   ESTE   |   DESVÍO ==============
+Posición (2, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -12,60 + (-0,35) = -12,95
+
+============= E2   |   PASO 023/100   |   OESTE   |   AVANCE =============
+Posición (3, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,95 + (+0,15) = -12,80
+
+============== E2   |   PASO 024/100   |   SUR   |   AVANCE ==============
+Posición (2, 6) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,80 + (+0,15) = -12,65
+
+============== E2   |   PASO 025/100   |   SUR   |   AVANCE ==============
+Posición (2, 5) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -12,65 + (+0,15) = -12,50
+
+============= E2   |   PASO 026/100   |   ESTE   |   BLOQUEO =============
+Posición (2, 4) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 4). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -12,50 + (-2,10) = -14,60
+
+============= E2   |   PASO 027/100   |   ESTE   |   BLOQUEO =============
+Posición (2, 4) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 4). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -14,60 + (-2,10) = -16,70
+
+============== E2   |   PASO 028/100   |   SUR   |   AVANCE ==============
+Posición (2, 4) -> (2, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 2) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -16,70 + (+0,15) = -16,55
+
+============= E2   |   PASO 029/100   |   NORTE   |   DESVÍO =============
+Posición (2, 3) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (2 - 3) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -16,55 + (-0,35) = -16,90
+
+============= E2   |   PASO 030/100   |   NORTE   |   DESVÍO =============
+Posición (2, 4) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -16,90 + (-0,35) = -17,25
+
+============ E2   |   PASO 031/100   |   OESTE   |   BLOQUEO =============
+Posición (2, 5) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 5). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -17,25 + (-2,10) = -19,35
+
+============= E2   |   PASO 032/100   |   NORTE   |   DESVÍO =============
+Posición (2, 5) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -19,35 + (-0,35) = -19,70
+
+============== E2   |   PASO 033/100   |   SUR   |   AVANCE ==============
+Posición (2, 6) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -19,70 + (+0,15) = -19,55
+
+============== E2   |   PASO 034/100   |   SUR   |   AVANCE ==============
+Posición (2, 5) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -19,55 + (+0,15) = -19,40
+
+============== E2   |   PASO 035/100   |   SUR   |   AVANCE ==============
+Posición (2, 4) -> (2, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 2) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -19,40 + (+0,15) = -19,25
+
+============= E2   |   PASO 036/100   |   NORTE   |   DESVÍO =============
+Posición (2, 3) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (2 - 3) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -19,25 + (-0,35) = -19,60
+
+============ E2   |   PASO 037/100   |   OESTE   |   BLOQUEO =============
+Posición (2, 4) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 4). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -19,60 + (-2,10) = -21,70
+
+============= E2   |   PASO 038/100   |   NORTE   |   DESVÍO =============
+Posición (2, 4) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -21,70 + (-0,35) = -22,05
+
+============ E2   |   PASO 039/100   |   OESTE   |   BLOQUEO =============
+Posición (2, 5) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (1, 5). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -22,05 + (-2,10) = -24,15
+
+============= E2   |   PASO 040/100   |   NORTE   |   DESVÍO =============
+Posición (2, 5) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -24,15 + (-0,35) = -24,50
+
+============== E2   |   PASO 041/100   |   SUR   |   AVANCE ==============
+Posición (2, 6) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -24,50 + (+0,15) = -24,35
+
+============== E2   |   PASO 042/100   |   SUR   |   AVANCE ==============
+Posición (2, 5) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -24,35 + (+0,15) = -24,20
+
+============= E2   |   PASO 043/100   |   ESTE   |   BLOQUEO =============
+Posición (2, 4) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 4). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -24,20 + (-2,10) = -26,30
+
+============= E2   |   PASO 044/100   |   NORTE   |   DESVÍO =============
+Posición (2, 4) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -26,30 + (-0,35) = -26,65
+
+============= E2   |   PASO 045/100   |   NORTE   |   DESVÍO =============
+Posición (2, 5) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -26,65 + (-0,35) = -27,00
+
+============= E2   |   PASO 046/100   |   ESTE   |   DESVÍO ==============
+Posición (2, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -27,00 + (-0,35) = -27,35
+
+============= E2   |   PASO 047/100   |   SUR   |   BLOQUEO ==============
+Posición (3, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 5). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 6) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -27,35 + (-2,10) = -29,45
+
+============ E2   |   PASO 048/100   |   NORTE   |   BLOQUEO =============
+Posición (3, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 7). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 6) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -29,45 + (-2,10) = -31,55
+
+============= E2   |   PASO 049/100   |   ESTE   |   DESVÍO ==============
+Posición (3, 6) -> (4, 6) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 7) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -31,55 + (-0,35) = -31,90
+
+============ E2   |   PASO 050/100   |   NORTE   |   BLOQUEO =============
+Posición (4, 6) -> (4, 6) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (4, 7). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (7 - 7) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -31,90 + (-2,10) = -34,00
+
+============= E2   |   PASO 051/100   |   OESTE   |   AVANCE =============
+Posición (4, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (7 - 6) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -34,00 + (+0,15) = -33,85
+
+============= E2   |   PASO 052/100   |   SUR   |   BLOQUEO ==============
+Posición (3, 6) -> (3, 6) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 5). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 6) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -33,85 + (-2,10) = -35,95
+
+============= E2   |   PASO 053/100   |   OESTE   |   AVANCE =============
+Posición (3, 6) -> (2, 6) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -35,95 + (+0,15) = -35,80
+
+============== E2   |   PASO 054/100   |   SUR   |   AVANCE ==============
+Posición (2, 6) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           Sí |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -35,80 + (+0,15) = -35,65
+
+============= E2   |   PASO 055/100   |   ESTE   |   BLOQUEO =============
+Posición (2, 5) -> (2, 5) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 5). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -35,65 + (-2,10) = -37,75
+
+============== E2   |   PASO 056/100   |   SUR   |   AVANCE ==============
+Posición (2, 5) -> (2, 4) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -37,75 + (+0,15) = -37,60
+
+============== E2   |   PASO 057/100   |   SUR   |   AVANCE ==============
+Posición (2, 4) -> (2, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (3 - 2) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -37,60 + (+0,15) = -37,45
+
+============= E2   |   PASO 058/100   |   ESTE   |   DESVÍO ==============
+Posición (2, 3) -> (3, 3) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (2 - 3) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -37,45 + (-0,35) = -37,80
+
+============= E2   |   PASO 059/100   |   SUR   |   BLOQUEO ==============
+Posición (3, 3) -> (3, 3) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 2). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -37,80 + (-2,10) = -39,90
+
+============ E2   |   PASO 060/100   |   NORTE   |   BLOQUEO =============
+Posición (3, 3) -> (3, 3) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 4). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -39,90 + (-2,10) = -42,00
+
+============= E2   |   PASO 061/100   |   ESTE   |   DESVÍO ==============
+Posición (3, 3) -> (4, 3) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -42,00 + (-0,35) = -42,35
+
+============= E2   |   PASO 062/100   |   ESTE   |   DESVÍO ==============
+Posición (4, 3) -> (5, 3) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -42,35 + (-0,35) = -42,70
+
+============= E2   |   PASO 063/100   |   ESTE   |   DESVÍO ==============
+Posición (5, 3) -> (6, 3) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -42,70 + (-0,35) = -43,05
+
+============= E2   |   PASO 064/100   |   OESTE   |   AVANCE =============
+Posición (6, 3) -> (5, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -43,05 + (+0,15) = -42,90
+
+============= E2   |   PASO 065/100   |   OESTE   |   AVANCE =============
+Posición (5, 3) -> (4, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -42,90 + (+0,15) = -42,75
+
+============== E2   |   PASO 066/100   |   SUR   |   DESVÍO ==============
+Posición (4, 3) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -42,75 + (-0,35) = -43,10
+
+============= E2   |   PASO 067/100   |   ESTE   |   BLOQUEO =============
+Posición (4, 2) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 2). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -43,10 + (-2,10) = -45,20
+
+============== E2   |   PASO 068/100   |   SUR   |   AVANCE ==============
+Posición (4, 2) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -45,20 + (+0,15) = -45,05
+
+============= E2   |   PASO 069/100   |   NORTE   |   DESVÍO =============
+Posición (4, 1) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -45,05 + (-0,35) = -45,40
+
+============= E2   |   PASO 070/100   |   ESTE   |   BLOQUEO =============
+Posición (4, 2) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 2). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -45,40 + (-2,10) = -47,50
+
+============= E2   |   PASO 071/100   |   NORTE   |   AVANCE =============
+Posición (4, 2) -> (4, 3) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -47,50 + (+0,15) = -47,35
+
+============== E2   |   PASO 072/100   |   SUR   |   DESVÍO ==============
+Posición (4, 3) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -47,35 + (-0,35) = -47,70
+
+============ E2   |   PASO 073/100   |   OESTE   |   BLOQUEO =============
+Posición (4, 2) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 2). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -47,70 + (-2,10) = -49,80
+
+============== E2   |   PASO 074/100   |   SUR   |   AVANCE ==============
+Posición (4, 2) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -49,80 + (+0,15) = -49,65
+
+============= E2   |   PASO 075/100   |   NORTE   |   DESVÍO =============
+Posición (4, 1) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -49,65 + (-0,35) = -50,00
+
+============= E2   |   PASO 076/100   |   ESTE   |   BLOQUEO =============
+Posición (4, 2) -> (4, 2) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 2). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -50,00 + (-2,10) = -52,10
+
+============== E2   |   PASO 077/100   |   SUR   |   AVANCE ==============
+Posición (4, 2) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -52,10 + (+0,15) = -51,95
+
+============= E2   |   PASO 078/100   |   ESTE   |   BLOQUEO =============
+Posición (4, 1) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -51,95 + (-2,10) = -54,05
+
+============ E2   |   PASO 079/100   |   OESTE   |   BLOQUEO =============
+Posición (4, 1) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -54,05 + (-2,10) = -56,15
+
+============ E2   |   PASO 080/100   |   OESTE   |   BLOQUEO =============
+Posición (4, 1) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -56,15 + (-2,10) = -58,25
+
+============ E2   |   PASO 081/100   |   OESTE   |   BLOQUEO =============
+Posición (4, 1) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (3, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -58,25 + (-2,10) = -60,35
+
+============= E2   |   PASO 082/100   |   ESTE   |   BLOQUEO =============
+Posición (4, 1) -> (4, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -60,35 + (-2,10) = -62,45
+
+============== E2   |   PASO 083/100   |   SUR   |   AVANCE ==============
+Posición (4, 1) -> (4, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -62,45 + (+0,15) = -62,30
+
+============= E2   |   PASO 084/100   |   ESTE   |   DESVÍO ==============
+Posición (4, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -62,30 + (-0,35) = -62,65
+
+============= E2   |   PASO 085/100   |   ESTE   |   DESVÍO ==============
+Posición (5, 0) -> (6, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -62,65 + (-0,35) = -63,00
+
+============= E2   |   PASO 086/100   |   SUR   |   BLOQUEO ==============
+Posición (6, 0) -> (6, 0) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (6, -1). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 5) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -63,00 + (-2,10) = -65,10
+
+============= E2   |   PASO 087/100   |   OESTE   |   AVANCE =============
+Posición (6, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -65,10 + (+0,15) = -64,95
+
+============= E2   |   PASO 088/100   |   OESTE   |   AVANCE =============
+Posición (5, 0) -> (4, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 3) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -64,95 + (+0,15) = -64,80
+
+============= E2   |   PASO 089/100   |   SUR   |   BLOQUEO ==============
+Posición (4, 0) -> (4, 0) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (4, -1). Lo detuvo el límite del mapa.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 3) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -64,80 + (-2,10) = -66,90
+
+============= E2   |   PASO 090/100   |   ESTE   |   DESVÍO ==============
+Posición (4, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 4) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -66,90 + (-0,35) = -67,25
+
+============= E2   |   PASO 091/100   |   ESTE   |   DESVÍO ==============
+Posición (5, 0) -> (6, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -67,25 + (-0,35) = -67,60
+
+============= E2   |   PASO 092/100   |   OESTE   |   AVANCE =============
+Posición (6, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -67,60 + (+0,15) = -67,45
+
+============ E2   |   PASO 093/100   |   NORTE   |   BLOQUEO =============
+Posición (5, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -67,45 + (-2,10) = -69,55
+
+============ E2   |   PASO 094/100   |   NORTE   |   BLOQUEO =============
+Posición (5, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -69,55 + (-2,10) = -71,65
+
+============ E2   |   PASO 095/100   |   NORTE   |   BLOQUEO =============
+Posición (5, 0) -> (5, 0) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 4) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -71,65 + (-2,10) = -73,75
+
+============= E2   |   PASO 096/100   |   ESTE   |   DESVÍO ==============
+Posición (5, 0) -> (6, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (4 - 5) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -73,75 + (-0,35) = -74,10
+
+============= E2   |   PASO 097/100   |   ESTE   |   DESVÍO ==============
+Posición (6, 0) -> (7, 0) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -74,10 + (-0,35) = -74,45
+
+============= E2   |   PASO 098/100   |   OESTE   |   AVANCE =============
+Posición (7, 0) -> (6, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  -74,45 + (+0,15) = -74,30
+
+============= E2   |   PASO 099/100   |   NORTE   |   DESVÍO =============
+Posición (6, 0) -> (6, 1) | Meta recogida (2, 1) | Carga pendiente
+Se alejó una celda del objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 6) = -0,25   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      -0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   -0,35   |   RETORNO  -74,30 + (-0,35) = -74,65
+
+============ E2   |   PASO 100/100   |   OESTE   |   BLOQUEO =============
+Posición (6, 1) -> (6, 1) | Meta recogida (2, 1) | Carga pendiente
+Intentó ir a (5, 1). Lo detuvo una estantería.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Probabilidad   |         25 % |         25 % |         25 % |         25 %
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (6 - 6) = 0,00   |   Sorteo uniforme
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |       0,00 |         -2,00 |       0,00 |       0,00
+RECOMPENSA   -2,10   |   RETORNO  -74,65 + (-2,10) = -76,75
+Se agotaron los pasos disponibles sin completar la entrega.
+
+========= E2   |   RESUMEN DEL EPISODIO   |   LÍMITE SIN ENTREGA =========
+Pasos 100   |   Movimientos válidos 67   |   Bloqueos 33
+Componente          | Aplicaciones |          Total
+--------------------+--------------+---------------
+Coste del paso      |          100 |         -10,00
+Progreso            |           67 |          -0,75
+Penalización        |           33 |         -66,00
+Recogida            |            0 |           0,00
+Entrega             |            0 |           0,00
+RETORNO FINAL  -76,75   |   Promedio por paso  -0,767
+==========================================================================

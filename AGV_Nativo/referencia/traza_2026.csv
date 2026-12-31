@@ -1,0 +1,14 @@
+﻿t;x;y;carga;NESO;accion;x2;y2;carga2;evento;r;G;fin;truncado
+1;0;0;0;0011;Este;1;0;0;Avance;0.15;0.15;False;False
+2;1;0;0;1010;Este;2;0;0;Avance;0.15;0.3;False;False
+3;2;0;0;0010;Norte;2;1;1;Recogida;10.15;10.45;False;False
+4;2;1;1;0101;Norte;2;2;1;Avance;0.15;10.6;False;False
+5;2;2;1;0101;Norte;2;3;1;Avance;0.15;10.75;False;False
+6;2;3;1;0000;Este;3;3;1;Avance;0.15;10.9;False;False
+7;3;3;1;1010;Este;4;3;1;Avance;0.15;11.05;False;False
+8;4;3;1;0000;Este;5;3;1;Avance;0.15;11.2;False;False
+9;5;3;1;1010;Este;6;3;1;Avance;0.15;11.35;False;False
+10;6;3;1;0000;Este;7;3;1;Avance;0.15;11.5;False;False
+11;7;3;1;1010;Este;8;3;1;Avance;0.15;11.65;False;False
+12;8;3;1;0100;Norte;8;4;1;Avance;0.15;11.8;False;False
+13;8;4;1;0101;Norte;8;5;1;Entrega;25.15;36.95;True;False

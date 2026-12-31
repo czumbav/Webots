@@ -1,0 +1,270 @@
+============ AGV-01   |   E1   |   Aleatoria   |   Semilla 9 =============
+Hasta 100 pasos | Inicio (0, 0) | Recogida (2, 1) | Despacho (8, 5)
+Progreso = 0,25 x (distancia anterior - distancia posterior).
+Recompensa = coste + progreso + penalización + recogida + entrega.
+Retorno = suma de las recompensas, sin descuento.
+Archivos en resultados/   |   20261229_224443_813817_E1_9
+Vista de consola: TABLA   |   Registro completo en resultados/
+Distancia en celdas antes y después. Bono por recogida o entrega. Retorno = suma de recompensas.
+Cada dirección tiene un 25 % de probabilidad, incluso si está bloqueada.
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+001  | (0, 0)  | Oeste   | (0, 0)  | Bloqueo: borde    | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -2,10
+002  | (0, 0)  | Sur     | (0, 0)  | Bloqueo: borde    | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -4,20
+003  | (0, 0)  | Sur     | (0, 0)  | Bloqueo: borde    | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -6,30
+004  | (0, 0)  | Este    | (1, 0)  | Avance            | Sin carga  |      25 % | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -6,15
+005  | (1, 0)  | Este    | (2, 0)  | Avance            | Sin carga  |      25 % | 2 -> 1    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -6,00
+006  | (2, 0)  | Norte   | (2, 1)  | Recogida          | A bordo    |      25 % | 1 -> 0    |   -0,10 |    +0,25 |     0,00 |  +10,00 |     +10,15 |     +4,15
+007  | (2, 1)  | Sur     | (2, 0)  | Desvío            | A bordo    |      25 % | 10 -> 11  |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     +3,80
+008  | (2, 0)  | Oeste   | (1, 0)  | Desvío            | A bordo    |      25 % | 11 -> 12  |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     +3,45
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+009  | (1, 0)  | Norte   | (1, 0)  | Bloqueo: estante  | A bordo    |      25 % | 12 -> 12  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     +1,35
+010  | (1, 0)  | Sur     | (1, 0)  | Bloqueo: borde    | A bordo    |      25 % | 12 -> 12  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -0,75
+011  | (1, 0)  | Norte   | (1, 0)  | Bloqueo: estante  | A bordo    |      25 % | 12 -> 12  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -2,85
+012  | (1, 0)  | Oeste   | (0, 0)  | Desvío            | A bordo    |      25 % | 12 -> 13  |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -3,20
+013  | (0, 0)  | Este    | (1, 0)  | Avance            | A bordo    |      25 % | 13 -> 12  |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -3,05
+014  | (1, 0)  | Oeste   | (0, 0)  | Desvío            | A bordo    |      25 % | 12 -> 13  |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -3,40
+015  | (0, 0)  | Oeste   | (0, 0)  | Bloqueo: borde    | A bordo    |      25 % | 13 -> 13  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -5,50
+016  | (0, 0)  | Este    | (1, 0)  | Avance            | A bordo    |      25 % | 13 -> 12  |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -5,35
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+017  | (1, 0)  | Este    | (2, 0)  | Avance            | A bordo    |      25 % | 12 -> 11  |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -5,20
+018  | (2, 0)  | Este    | (3, 0)  | Avance            | A bordo    |      25 % | 11 -> 10  |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -5,05
+019  | (3, 0)  | Norte   | (3, 0)  | Bloqueo: estante  | A bordo    |      25 % | 10 -> 10  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -7,15
+020  | (3, 0)  | Norte   | (3, 0)  | Bloqueo: estante  | A bordo    |      25 % | 10 -> 10  |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -9,25
+021  | (3, 0)  | Este    | (4, 0)  | Avance            | A bordo    |      25 % | 10 -> 9   |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -9,10
+022  | (4, 0)  | Norte   | (4, 1)  | Avance            | A bordo    |      25 % | 9 -> 8    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -8,95
+023  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -11,05
+024  | (4, 1)  | Norte   | (4, 2)  | Avance            | A bordo    |      25 % | 8 -> 7    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -10,90
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+025  | (4, 2)  | Sur     | (4, 1)  | Desvío            | A bordo    |      25 % | 7 -> 8    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -11,25
+026  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -13,35
+027  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -15,45
+028  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -17,55
+029  | (4, 1)  | Norte   | (4, 2)  | Avance            | A bordo    |      25 % | 8 -> 7    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -17,40
+030  | (4, 2)  | Sur     | (4, 1)  | Desvío            | A bordo    |      25 % | 7 -> 8    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -17,75
+031  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -19,85
+032  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -21,95
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+033  | (4, 1)  | Sur     | (4, 0)  | Desvío            | A bordo    |      25 % | 8 -> 9    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -22,30
+034  | (4, 0)  | Sur     | (4, 0)  | Bloqueo: borde    | A bordo    |      25 % | 9 -> 9    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -24,40
+035  | (4, 0)  | Norte   | (4, 1)  | Avance            | A bordo    |      25 % | 9 -> 8    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -24,25
+036  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | A bordo    |      25 % | 8 -> 8    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -26,35
+037  | (4, 1)  | Norte   | (4, 2)  | Avance            | A bordo    |      25 % | 8 -> 7    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -26,20
+038  | (4, 2)  | Oeste   | (4, 2)  | Bloqueo: estante  | A bordo    |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -28,30
+039  | (4, 2)  | Norte   | (4, 3)  | Avance            | A bordo    |      25 % | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -28,15
+040  | (4, 3)  | Oeste   | (3, 3)  | Desvío            | A bordo    |      25 % | 6 -> 7    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -28,50
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+041  | (3, 3)  | Oeste   | (2, 3)  | Desvío            | A bordo    |      25 % | 7 -> 8    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -28,85
+042  | (2, 3)  | Este    | (3, 3)  | Avance            | A bordo    |      25 % | 8 -> 7    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -28,70
+043  | (3, 3)  | Norte   | (3, 3)  | Bloqueo: estante  | A bordo    |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -30,80
+044  | (3, 3)  | Este    | (4, 3)  | Avance            | A bordo    |      25 % | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -30,65
+045  | (4, 3)  | Oeste   | (3, 3)  | Desvío            | A bordo    |      25 % | 6 -> 7    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -31,00
+046  | (3, 3)  | Norte   | (3, 3)  | Bloqueo: estante  | A bordo    |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -33,10
+047  | (3, 3)  | Norte   | (3, 3)  | Bloqueo: estante  | A bordo    |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -35,20
+048  | (3, 3)  | Norte   | (3, 3)  | Bloqueo: estante  | A bordo    |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -37,30
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+049  | (3, 3)  | Este    | (4, 3)  | Avance            | A bordo    |      25 % | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -37,15
+050  | (4, 3)  | Este    | (5, 3)  | Avance            | A bordo    |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -37,00
+051  | (5, 3)  | Sur     | (5, 3)  | Bloqueo: estante  | A bordo    |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -39,10
+052  | (5, 3)  | Norte   | (5, 3)  | Bloqueo: estante  | A bordo    |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -41,20
+053  | (5, 3)  | Norte   | (5, 3)  | Bloqueo: estante  | A bordo    |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -43,30
+054  | (5, 3)  | Este    | (6, 3)  | Avance            | A bordo    |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -43,15
+055  | (6, 3)  | Norte   | (6, 4)  | Desvío            | A bordo    |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -43,50
+056  | (6, 4)  | Norte   | (6, 5)  | Avance            | A bordo    |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -43,35
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+057  | (6, 5)  | Oeste   | (6, 5)  | Bloqueo: estante  | A bordo    |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -45,45
+058  | (6, 5)  | Este    | (6, 5)  | Bloqueo: estante  | A bordo    |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -47,55
+059  | (6, 5)  | Oeste   | (6, 5)  | Bloqueo: estante  | A bordo    |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -49,65
+060  | (6, 5)  | Norte   | (6, 6)  | Avance            | A bordo    |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -49,50
+061  | (6, 6)  | Oeste   | (5, 6)  | Desvío            | A bordo    |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -49,85
+062  | (5, 6)  | Este    | (6, 6)  | Avance            | A bordo    |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -49,70
+063  | (6, 6)  | Norte   | (6, 6)  | Bloqueo: borde    | A bordo    |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -51,80
+064  | (6, 6)  | Este    | (7, 6)  | Avance            | A bordo    |      25 % | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -51,65
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+065  | (7, 6)  | Este    | (8, 6)  | Avance            | A bordo    |      25 % | 2 -> 1    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -51,50
+066  | (8, 6)  | Norte   | (8, 6)  | Bloqueo: borde    | A bordo    |      25 % | 1 -> 1    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -53,60
+067  | (8, 6)  | Norte   | (8, 6)  | Bloqueo: borde    | A bordo    |      25 % | 1 -> 1    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -55,70
+068  | (8, 6)  | Sur     | (8, 5)  | Entrega           | Entregada  |      25 % | 1 -> 0    |   -0,10 |    +0,25 |     0,00 |  +25,00 |     +25,15 |    -30,55
+----------------------------------------------------------------------------------------------------
+E1 | Entrega completada | Pasos 68 | Movimientos 37 | Bloqueos 31 | Retorno -30,55
+Coste del paso -6,80   |   Progreso +3,25   |   Penalización -62,00   |   Recogida +10,00   |   Entrega +25,00
+============ AGV-01   |   E2   |   Aleatoria   |   Semilla 42 ============
+Hasta 100 pasos | Inicio (0, 0) | Recogida (2, 1) | Despacho (8, 5)
+Progreso = 0,25 x (distancia anterior - distancia posterior).
+Recompensa = coste + progreso + penalización + recogida + entrega.
+Retorno = suma de las recompensas, sin descuento.
+Archivos en resultados/   |   20261229_224443_828327_E2_42
+Vista de consola: TABLA   |   Registro completo en resultados/
+Distancia en celdas antes y después. Bono por recogida o entrega. Retorno = suma de recompensas.
+Cada dirección tiene un 25 % de probabilidad, incluso si está bloqueada.
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+001  | (0, 0)  | Norte   | (0, 1)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -0,35
+002  | (0, 1)  | Norte   | (0, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -0,70
+003  | (0, 2)  | Sur     | (0, 1)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -0,55
+004  | (0, 1)  | Este    | (0, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -2,65
+005  | (0, 1)  | Este    | (0, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -4,75
+006  | (0, 1)  | Este    | (0, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -6,85
+007  | (0, 1)  | Norte   | (0, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -7,20
+008  | (0, 2)  | Norte   | (0, 3)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -7,05
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+009  | (0, 3)  | Oeste   | (0, 3)  | Bloqueo: borde    | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |     -9,15
+010  | (0, 3)  | Norte   | (0, 4)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -9,50
+011  | (0, 4)  | Norte   | (0, 5)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |     -9,85
+012  | (0, 5)  | Norte   | (0, 6)  | Desvío            | Sin carga  |      25 % | 6 -> 7    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -10,20
+013  | (0, 6)  | Este    | (1, 6)  | Avance            | Sin carga  |      25 % | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -10,05
+014  | (1, 6)  | Este    | (2, 6)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     -9,90
+015  | (2, 6)  | Norte   | (2, 6)  | Bloqueo: borde    | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -12,00
+016  | (2, 6)  | Este    | (3, 6)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -12,35
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+017  | (3, 6)  | Oeste   | (2, 6)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,20
+018  | (2, 6)  | Este    | (3, 6)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -12,55
+019  | (3, 6)  | Oeste   | (2, 6)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,40
+020  | (2, 6)  | Sur     | (2, 5)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,25
+021  | (2, 5)  | Norte   | (2, 6)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -12,60
+022  | (2, 6)  | Este    | (3, 6)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -12,95
+023  | (3, 6)  | Oeste   | (2, 6)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,80
+024  | (2, 6)  | Sur     | (2, 5)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,65
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+025  | (2, 5)  | Sur     | (2, 4)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -12,50
+026  | (2, 4)  | Este    | (2, 4)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -14,60
+027  | (2, 4)  | Este    | (2, 4)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -16,70
+028  | (2, 4)  | Sur     | (2, 3)  | Avance            | Sin carga  |      25 % | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -16,55
+029  | (2, 3)  | Norte   | (2, 4)  | Desvío            | Sin carga  |      25 % | 2 -> 3    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -16,90
+030  | (2, 4)  | Norte   | (2, 5)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -17,25
+031  | (2, 5)  | Oeste   | (2, 5)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -19,35
+032  | (2, 5)  | Norte   | (2, 6)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -19,70
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+033  | (2, 6)  | Sur     | (2, 5)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -19,55
+034  | (2, 5)  | Sur     | (2, 4)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -19,40
+035  | (2, 4)  | Sur     | (2, 3)  | Avance            | Sin carga  |      25 % | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -19,25
+036  | (2, 3)  | Norte   | (2, 4)  | Desvío            | Sin carga  |      25 % | 2 -> 3    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -19,60
+037  | (2, 4)  | Oeste   | (2, 4)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -21,70
+038  | (2, 4)  | Norte   | (2, 5)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -22,05
+039  | (2, 5)  | Oeste   | (2, 5)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -24,15
+040  | (2, 5)  | Norte   | (2, 6)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -24,50
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+041  | (2, 6)  | Sur     | (2, 5)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -24,35
+042  | (2, 5)  | Sur     | (2, 4)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -24,20
+043  | (2, 4)  | Este    | (2, 4)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -26,30
+044  | (2, 4)  | Norte   | (2, 5)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -26,65
+045  | (2, 5)  | Norte   | (2, 6)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -27,00
+046  | (2, 6)  | Este    | (3, 6)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -27,35
+047  | (3, 6)  | Sur     | (3, 6)  | Bloqueo: estante  | Sin carga  |      25 % | 6 -> 6    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -29,45
+048  | (3, 6)  | Norte   | (3, 6)  | Bloqueo: borde    | Sin carga  |      25 % | 6 -> 6    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -31,55
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+049  | (3, 6)  | Este    | (4, 6)  | Desvío            | Sin carga  |      25 % | 6 -> 7    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -31,90
+050  | (4, 6)  | Norte   | (4, 6)  | Bloqueo: borde    | Sin carga  |      25 % | 7 -> 7    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -34,00
+051  | (4, 6)  | Oeste   | (3, 6)  | Avance            | Sin carga  |      25 % | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -33,85
+052  | (3, 6)  | Sur     | (3, 6)  | Bloqueo: estante  | Sin carga  |      25 % | 6 -> 6    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -35,95
+053  | (3, 6)  | Oeste   | (2, 6)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -35,80
+054  | (2, 6)  | Sur     | (2, 5)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -35,65
+055  | (2, 5)  | Este    | (2, 5)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -37,75
+056  | (2, 5)  | Sur     | (2, 4)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -37,60
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+057  | (2, 4)  | Sur     | (2, 3)  | Avance            | Sin carga  |      25 % | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -37,45
+058  | (2, 3)  | Este    | (3, 3)  | Desvío            | Sin carga  |      25 % | 2 -> 3    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -37,80
+059  | (3, 3)  | Sur     | (3, 3)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -39,90
+060  | (3, 3)  | Norte   | (3, 3)  | Bloqueo: estante  | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -42,00
+061  | (3, 3)  | Este    | (4, 3)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -42,35
+062  | (4, 3)  | Este    | (5, 3)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -42,70
+063  | (5, 3)  | Este    | (6, 3)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -43,05
+064  | (6, 3)  | Oeste   | (5, 3)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -42,90
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+065  | (5, 3)  | Oeste   | (4, 3)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -42,75
+066  | (4, 3)  | Sur     | (4, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -43,10
+067  | (4, 2)  | Este    | (4, 2)  | Bloqueo: estante  | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -45,20
+068  | (4, 2)  | Sur     | (4, 1)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -45,05
+069  | (4, 1)  | Norte   | (4, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -45,40
+070  | (4, 2)  | Este    | (4, 2)  | Bloqueo: estante  | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -47,50
+071  | (4, 2)  | Norte   | (4, 3)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -47,35
+072  | (4, 3)  | Sur     | (4, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -47,70
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+073  | (4, 2)  | Oeste   | (4, 2)  | Bloqueo: estante  | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -49,80
+074  | (4, 2)  | Sur     | (4, 1)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -49,65
+075  | (4, 1)  | Norte   | (4, 2)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -50,00
+076  | (4, 2)  | Este    | (4, 2)  | Bloqueo: estante  | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -52,10
+077  | (4, 2)  | Sur     | (4, 1)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -51,95
+078  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -54,05
+079  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -56,15
+080  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -58,25
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+081  | (4, 1)  | Oeste   | (4, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -60,35
+082  | (4, 1)  | Este    | (4, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -62,45
+083  | (4, 1)  | Sur     | (4, 0)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -62,30
+084  | (4, 0)  | Este    | (5, 0)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -62,65
+085  | (5, 0)  | Este    | (6, 0)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -63,00
+086  | (6, 0)  | Sur     | (6, 0)  | Bloqueo: borde    | Sin carga  |      25 % | 5 -> 5    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -65,10
+087  | (6, 0)  | Oeste   | (5, 0)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -64,95
+088  | (5, 0)  | Oeste   | (4, 0)  | Avance            | Sin carga  |      25 % | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -64,80
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+089  | (4, 0)  | Sur     | (4, 0)  | Bloqueo: borde    | Sin carga  |      25 % | 3 -> 3    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -66,90
+090  | (4, 0)  | Este    | (5, 0)  | Desvío            | Sin carga  |      25 % | 3 -> 4    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -67,25
+091  | (5, 0)  | Este    | (6, 0)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -67,60
+092  | (6, 0)  | Oeste   | (5, 0)  | Avance            | Sin carga  |      25 % | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -67,45
+093  | (5, 0)  | Norte   | (5, 0)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -69,55
+094  | (5, 0)  | Norte   | (5, 0)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -71,65
+095  | (5, 0)  | Norte   | (5, 0)  | Bloqueo: estante  | Sin carga  |      25 % | 4 -> 4    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -73,75
+096  | (5, 0)  | Este    | (6, 0)  | Desvío            | Sin carga  |      25 % | 4 -> 5    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -74,10
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      |     Prob. | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+097  | (6, 0)  | Este    | (7, 0)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -74,45
+098  | (7, 0)  | Oeste   | (6, 0)  | Avance            | Sin carga  |      25 % | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    -74,30
+099  | (6, 0)  | Norte   | (6, 1)  | Desvío            | Sin carga  |      25 % | 5 -> 6    |   -0,10 |    -0,25 |     0,00 |    0,00 |      -0,35 |    -74,65
+100  | (6, 1)  | Oeste   | (6, 1)  | Bloqueo: estante  | Sin carga  |      25 % | 6 -> 6    |   -0,10 |     0,00 |    -2,00 |    0,00 |      -2,10 |    -76,75
+----------------------------------------------------------------------------------------------------
+E2 | Límite de pasos | Pasos 100 | Movimientos 67 | Bloqueos 33 | Retorno -76,75
+Coste del paso -10,00   |   Progreso -0,75   |   Penalización -66,00   |   Recogida 0,00   |   Entrega 0,00
+========== AGV-01   |   QL   |   Q-learning   |   Semilla 2026 ===========
+Hasta 100 pasos | Inicio (0, 0) | Recogida (2, 1) | Despacho (8, 5)
+Progreso = 0,25 x (distancia anterior - distancia posterior).
+Recompensa = coste + progreso + penalización + recogida + entrega.
+Retorno = suma de las recompensas, sin descuento.
+Archivos en resultados/   |   20261229_224443_847796_QL_2026
+Vista de consola: TABLA   |   Registro completo en resultados/
+Distancia en celdas antes y después. Bono por recogida o entrega. Retorno = suma de recompensas.
+Entrenamiento de 2000 episodios   |   Alfa 0,20   |   Gamma 0,95
+Consola de entrenamiento   |   muestra
+Se guardan todas las actualizaciones en el CSV de entrenamiento.
+
+===================== EVALUACIÓN   |   TABLA Q FIJA ======================
+Se elige el mayor Q. Desempate por orden Norte, Este, Sur y Oeste.
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      | Q elegido | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+001  | (0, 0)  | Este    | (1, 0)  | Avance            | Sin carga  |   23,9940 | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     +0,15
+002  | (1, 0)  | Este    | (2, 0)  | Avance            | Sin carga  |   25,0989 | 2 -> 1    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |     +0,30
+003  | (2, 0)  | Norte   | (2, 1)  | Recogida          | A bordo    |   26,2620 | 1 -> 0    |   -0,10 |    +0,25 |     0,00 |  +10,00 |     +10,15 |    +10,45
+004  | (2, 1)  | Norte   | (2, 2)  | Avance            | A bordo    |   16,9600 | 10 -> 9   |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +10,60
+005  | (2, 2)  | Norte   | (2, 3)  | Avance            | A bordo    |   17,6948 | 9 -> 8    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +10,75
+006  | (2, 3)  | Este    | (3, 3)  | Avance            | A bordo    |   18,4682 | 8 -> 7    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +10,90
+007  | (3, 3)  | Este    | (4, 3)  | Avance            | A bordo    |   19,2823 | 7 -> 6    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,05
+008  | (4, 3)  | Este    | (5, 3)  | Avance            | A bordo    |   20,1392 | 6 -> 5    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,20
+Paso | Origen  | Acción  | Destino | Resultado         | Carga      | Q elegido | Distancia |   Coste | Progreso |  Castigo |    Bono | Recompensa |   Retorno
+-----+---------+---------+---------+-------------------+------------+-----------+-----------+---------+----------+----------+---------+------------+----------
+009  | (5, 3)  | Este    | (6, 3)  | Avance            | A bordo    |   21,0413 | 5 -> 4    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,35
+010  | (6, 3)  | Este    | (7, 3)  | Avance            | A bordo    |   21,9909 | 4 -> 3    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,50
+011  | (7, 3)  | Este    | (8, 3)  | Avance            | A bordo    |   22,9904 | 3 -> 2    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,65
+012  | (8, 3)  | Norte   | (8, 4)  | Avance            | A bordo    |   24,0425 | 2 -> 1    |   -0,10 |    +0,25 |     0,00 |    0,00 |      +0,15 |    +11,80
+013  | (8, 4)  | Norte   | (8, 5)  | Entrega           | Entregada  |   25,1500 | 1 -> 0    |   -0,10 |    +0,25 |     0,00 |  +25,00 |     +25,15 |    +36,95
+----------------------------------------------------------------------------------------------------
+QL | Entrega completada | Pasos 13 | Movimientos 13 | Bloqueos 0 | Retorno +36,95
+Coste del paso -1,30   |   Progreso +3,25   |   Penalización 0,00   |   Recogida +10,00   |   Entrega +25,00

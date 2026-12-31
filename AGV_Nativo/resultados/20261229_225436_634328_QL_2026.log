@@ -1,0 +1,257 @@
+========== AGV-01   |   QL   |   Q-learning   |   Semilla 2026 ===========
+Hasta 100 pasos | Inicio (0, 0) | Recogida (2, 1) | Despacho (8, 5)
+Progreso = 0,25 x (distancia anterior - distancia posterior).
+Recompensa = coste + progreso + penalización + recogida + entrega.
+Retorno = suma de las recompensas, sin descuento.
+Archivos en resultados/   |   20261229_225436_634328_QL_2026
+Vista de consola: COMPACTO   |   Registro completo en resultados/
+Entrenamiento de 2000 episodios   |   Alfa 0,20   |   Gamma 0,95
+Consola de entrenamiento   |   muestra
+Se guardan todas las actualizaciones en el CSV de entrenamiento.
+
+======== ENTRENAMIENTO QL   |   EPISODIO 0001/2000   |   PASO 001 ========
+Exploración   |   Épsilon 1,0000   |   Norte   |   Desvío
+Estado (0, 0, 0) -> (0, 1, 0)   |   Recompensa -0,35
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | -0,35 + 0,95 x 0,000000               |      -0,350000
+Error TD          | -0,350000 - (0,000000)                |      -0,350000
+Q actualizado     | 0,000000 + 0,20 x (-0,350000)         |      -0,070000
+
+======== ENTRENAMIENTO QL   |   EPISODIO 0001/2000   |   PASO 002 ========
+Exploración   |   Épsilon 1,0000   |   Oeste   |   Bloqueo
+Estado (0, 1, 0) -> (0, 1, 0)   |   Recompensa -2,10
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | -2,10 + 0,95 x 0,000000               |      -2,100000
+Error TD          | -2,100000 - (0,000000)                |      -2,100000
+Q actualizado     | 0,000000 + 0,20 x (-2,100000)         |      -0,420000
+
+======== ENTRENAMIENTO QL   |   EPISODIO 0001/2000   |   PASO 003 ========
+Exploración   |   Épsilon 1,0000   |   Oeste   |   Bloqueo
+Estado (0, 1, 0) -> (0, 1, 0)   |   Recompensa -2,10
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | -2,10 + 0,95 x 0,000000               |      -2,100000
+Error TD          | -2,100000 - (-0,420000)               |      -1,680000
+Q actualizado     | -0,420000 + 0,20 x (-1,680000)        |      -0,756000
+
+======== ENTRENAMIENTO QL   |   EPISODIO 0500/2000   |   PASO 001 ========
+Exploración   |   Épsilon 0,6673   |   Este   |   Avance
+Estado (0, 0, 0) -> (1, 0, 0)   |   Recompensa +0,15
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | +0,15 + 0,95 x 25,098922              |      23,993976
+Error TD          | 23,993976 - (23,993976)               |       0,000000
+Q actualizado     | 23,993976 + 0,20 x (0,000000)         |      23,993976
+
+======== ENTRENAMIENTO QL   |   EPISODIO 1000/2000   |   PASO 001 ========
+Exploración   |   Épsilon 0,3340   |   Oeste   |   Bloqueo
+Estado (0, 0, 0) -> (0, 0, 0)   |   Recompensa -2,10
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | -2,10 + 0,95 x 23,993976              |      20,694277
+Error TD          | 20,694277 - (20,694277)               |       0,000000
+Q actualizado     | 20,694277 + 0,20 x (0,000000)         |      20,694277
+
+======== ENTRENAMIENTO QL   |   EPISODIO 1500/2000   |   PASO 001 ========
+Explotación   |   Épsilon 0,0500   |   Este   |   Avance
+Estado (0, 0, 0) -> (1, 0, 0)   |   Recompensa +0,15
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | +0,15 + 0,95 x 25,098922              |      23,993976
+Error TD          | 23,993976 - (23,993976)               |       0,000000
+Q actualizado     | 23,993976 + 0,20 x (0,000000)         |      23,993976
+
+======== ENTRENAMIENTO QL   |   EPISODIO 2000/2000   |   PASO 001 ========
+Explotación   |   Épsilon 0,0500   |   Este   |   Avance
+Estado (0, 0, 0) -> (1, 0, 0)   |   Recompensa +0,15
+Actualización     | Operación                             |      Resultado
+------------------+---------------------------------------+---------------
+Objetivo TD       | +0,15 + 0,95 x 25,098922              |      23,993976
+Error TD          | 23,993976 - (23,993976)               |       0,000000
+Q actualizado     | 23,993976 + 0,20 x (0,000000)         |      23,993976
+
+===================== EVALUACIÓN   |   TABLA Q FIJA ======================
+Se elige el mayor Q. Desempate por orden Norte, Este, Sur y Oeste.
+
+============= QL   |   PASO 001/100   |   ESTE   |   AVANCE ==============
+Posición (0, 0) -> (1, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      21,4471 |      23,9940 |      20,6943 |      20,6943
+Paso libre     |           Sí |           Sí |           No |           No
+Progreso = 0,25 x (3 - 2) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO    0,00 + (+0,15) = +0,15
+
+============= QL   |   PASO 002/100   |   ESTE   |   AVANCE ==============
+Posición (1, 0) -> (2, 0) | Meta recogida (2, 1) | Carga pendiente
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      21,7440 |      25,0989 |      21,7440 |      22,4443
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (2 - 1) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO   +0,15 + (+0,15) = +0,30
+
+============ QL   |   PASO 003/100   |   NORTE   |   RECOGIDA ============
+Posición (2, 0) -> (2, 1) | Meta recogida (2, 1) | Carga a bordo
+Paquete recogido. El siguiente objetivo es el despacho (8, 5).
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      26,2620 |      23,4940 |      22,8489 |      23,4940
+Paso libre     |           Sí |           Sí |           No |           Sí
+Progreso = 0,25 x (1 - 0) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |     +10,00 |       0,00
+RECOMPENSA  +10,15   |   RETORNO   +0,30 + (+10,15) = +10,45
+
+============= QL   |   PASO 004/100   |   NORTE   |   AVANCE =============
+Posición (2, 1) -> (2, 2) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      16,9600 |      14,0120 |      15,0989 |      14,0120
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (10 - 9) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +10,45 + (+0,15) = +10,60
+
+============= QL   |   PASO 005/100   |   NORTE   |   AVANCE =============
+Posición (2, 2) -> (2, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      17,6948 |      14,7100 |      15,7620 |      14,7100
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (9 - 8) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +10,60 + (+0,15) = +10,75
+
+============= QL   |   PASO 006/100   |   ESTE   |   AVANCE ==============
+Posición (2, 3) -> (3, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      16,4600 |      18,4682 |      16,4600 |      16,4600
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (8 - 7) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +10,75 + (+0,15) = +10,90
+
+============= QL   |   PASO 007/100   |   ESTE   |   AVANCE ==============
+Posición (3, 3) -> (4, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      16,2182 |      19,2823 |      16,2182 |      17,1948
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (7 - 6) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +10,90 + (+0,15) = +11,05
+
+============= QL   |   PASO 008/100   |   ESTE   |   AVANCE ==============
+Posición (4, 3) -> (5, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      17,9682 |      20,1392 |      17,9682 |      17,9682
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (6 - 5) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +11,05 + (+0,15) = +11,20
+
+============= QL   |   PASO 009/100   |   ESTE   |   AVANCE ==============
+Posición (5, 3) -> (6, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      17,8892 |      21,0413 |      17,8892 |      18,7823
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (5 - 4) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +11,20 + (+0,15) = +11,35
+
+============= QL   |   PASO 010/100   |   ESTE   |   AVANCE ==============
+Posición (6, 3) -> (7, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      19,6392 |      21,9909 |      19,6392 |      19,6392
+Paso libre     |           Sí |           Sí |           Sí |           Sí
+Progreso = 0,25 x (4 - 3) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +11,35 + (+0,15) = +11,50
+
+============= QL   |   PASO 011/100   |   ESTE   |   AVANCE ==============
+Posición (7, 3) -> (8, 3) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      19,7409 |      22,9904 |      19,7409 |      20,5413
+Paso libre     |           No |           Sí |           No |           Sí
+Progreso = 0,25 x (3 - 2) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +11,50 + (+0,15) = +11,65
+
+============= QL   |   PASO 012/100   |   NORTE   |   AVANCE =============
+Posición (8, 3) -> (8, 4) | Meta despacho (8, 5) | Carga a bordo
+Se acercó una celda al objetivo por un pasillo libre.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      24,0425 |      20,7404 |      21,4909 |      21,4909
+Paso libre     |           Sí |           No |           Sí |           Sí
+Progreso = 0,25 x (2 - 1) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |       0,00
+RECOMPENSA   +0,15   |   RETORNO  +11,65 + (+0,15) = +11,80
+
+============ QL   |   PASO 013/100   |   NORTE   |   ENTREGA =============
+Posición (8, 4) -> (8, 5) | Meta despacho (8, 5) | Carga entregada
+Pedido entregado. El episodio termina con éxito.
+Decisión       |        Norte |         Este |          Sur |        Oeste
+---------------+--------------+--------------+--------------+-------------
+Valor Q        |      25,1500 |      21,7925 |      22,4904 |      21,7925
+Paso libre     |           Sí |           No |           Sí |           No
+Progreso = 0,25 x (1 - 0) = +0,25   |   Mayor valor Q
+Coste del paso |   Progreso |  Penalización |   Recogida |    Entrega
+---------------+------------+---------------+------------+-----------
+         -0,10 |      +0,25 |          0,00 |       0,00 |     +25,00
+RECOMPENSA  +25,15   |   RETORNO  +11,80 + (+25,15) = +36,95
+
+========= QL   |   RESUMEN DEL EPISODIO   |   ENTREGA COMPLETADA =========
+Pasos 13   |   Movimientos válidos 13   |   Bloqueos 0
+Componente          | Aplicaciones |          Total
+--------------------+--------------+---------------
+Coste del paso      |           13 |          -1,30
+Progreso            |           13 |          +3,25
+Penalización        |            0 |           0,00
+Recogida            |            1 |         +10,00
+Entrega             |            1 |         +25,00
+RETORNO FINAL  +36,95   |   Promedio por paso  +2,842
+==========================================================================

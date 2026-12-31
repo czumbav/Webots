@@ -1,0 +1,50 @@
+<!doctype html><html lang=es><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AGV-01 · Monitor del almacén</title>
+<style>
+*{box-sizing:border-box}body{background:#081724;color:#eef6fd;font:14px system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums;--teal:#54e2c2;--muted:#aac1d1}main{max-width:1000px;margin:auto;padding:18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:23px;letter-spacing:-.7px}h2{font-size:15px}small,.tag{font-size:11px;letter-spacing:1.2px;font-weight:700;color:var(--teal)}.tag{letter-spacing:0;border:1px solid #30566a;border-radius:20px;padding:6px 10px}section{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:16px}article{background:#102539;padding:16px;border:1px solid #274056;border-radius:15px;min-width:0}.fields,.stats,.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.fields>*{min-width:0}.wide{grid-column:1/-1}label,p,footer{color:var(--muted);font-size:13px}input,select,button{font:inherit;color:inherit;background:#0a1a2a;border:1px solid #385368;border-radius:8px;min-width:0;padding:9px}input,select{width:100%;margin-top:5px;color:white}input{accent-color:var(--teal)}input[type=checkbox]{width:auto;margin:0}label.check{display:flex;align-items:center;gap:8px;color:white}button{background:#203b52;cursor:pointer;font-weight:600}button:hover{border-color:var(--teal)}button:disabled,input:disabled,select:disabled{opacity:.45;cursor:default}#start,#next{background:var(--teal);color:#102539}#stop{color:#ffb3a6}#msg,#help{line-height:1.48}#msg{color:#ffd092;margin:9px 0}#msg:empty{display:none}#help{min-height:38px}b{color:var(--teal)}.stats{grid-template-columns:repeat(3,1fr);gap:6px}.stats div{background:#0a1d2e;border-radius:8px;padding:10px 8px;color:var(--muted);font-size:12px}.stats strong{display:block;color:white;font-size:19px;margin-top:4px}progress{width:100%;height:8px;accent-color:var(--teal)}#trail{width:100%;height:132px;margin-top:5px}#facts{margin:12px 0;line-height:1.9}#config{margin:8px 0}footer{font-size:12px;margin-top:12px;line-height:1.55}.track{height:6px;background:#28465b;border-radius:6px;margin:7px 0}.track div{background:#56e2c2;height:100%;border-radius:6px}button[hidden]{display:none}#st{color:#ffcc79} @media(max-width:735px){section{grid-template-columns:1fr}main{padding:10px}.fields,.btns{margin:8px 0;gap:7px}article{padding:12px}.stats strong{font-size:16px}} 
+main{max-width:620px}section{display:block}.stats strong{font-size:clamp(15px,3.7vw,21px)}#trail{height:158px}
+</style></head>
+<body><main><header><div><small>WEBOTS &nbsp; / &nbsp; AGV-01</small><h1>Monitor del almacén</h1></div><span class=tag id=link>Conectando…</span></header>
+<p id=msg role=status></p>
+<section><article><div class=row><h2>Seguimiento</h2><b id=st>En espera</b></div><p id=config>Sin episodio activo</p>
+<div class=stats><div>Paso<strong id=t>0</strong></div><div>Recompensa<strong id=r>0,00</strong></div><div>Retorno<strong id=G>0,00</strong></div><div>Bloqueos<strong id=blocks>0</strong></div><div>Posición<strong id=pos>(0, 0)</strong></div><div>Acción<strong id=action>—</strong></div></div>
+<div class=row><p id=budget>Pasos usados</p><b id=percent>0 %</b></div><div class=track><div id=bar style="width:0%"></div></div>
+<p id=facts>Paquete pendiente de recogida</p>
+<div class=row><h2>Retorno por paso</h2><small id=event></small></div><canvas id=trail></canvas>
+</article></section><footer>Para cambiar la política, selecciona DEF AGV Robot → controller → Select… en Webots. El porcentaje muestra los pasos usados del límite de 100.</footer></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>n.toFixed(2).replace('.',',')
+let last=null,seen=0,bridge
+function send(){bridge.send('AGV:sync')}
+function graph(values){
+let el=$('trail'),a=el.getContext('2d'),w=el.clientWidth;el.width=w*2;el.height=264;a.scale(2,2)
+let v=[0,...values],hi=Math.max(1,...v),lo=Math.min(-1,...v),Y=n=>12+95*(hi-n)/(hi-lo),X=i=>50+(w-62)*i/Math.max(1,v.length-1)
+a.font='11px system-ui';a.fillStyle='#a4bccc'
+for(let n of [lo,hi,0]){if(n!==0||Math.min(hi,-lo)/(hi-lo)>.15)a.fillText(fmt(n),0,Y(n)+4);a.fillRect(50,Y(n),w-60,.6)}
+a.fillText('0',50,126);if(values.length)a.fillText(values.length,w-25,126)
+a.beginPath();v.forEach((n,i)=>a.lineTo(X(i),Y(n)));a.strokeStyle='#54e2c2';a.lineWidth=2.3;a.stroke()}
+function receive(msg){
+if(!msg.startsWith('agv.'))return
+let d=JSON.parse(atob(msg.slice(4))),j=d.j,A=d.actual,n=j.t||0
+last=d;seen=Date.now();$('link').textContent='● Conectado';$('msg').textContent=d.error
+let pct=A?Math.floor(100*n/A[3]):0
+let labels={st:d.estado,config:A?A[0]+' · '+(A[1]==='R'?'Aleatoria':'Q-learning')+' · Semilla '+A[2]:'Sin episodio activo',t:n,r:fmt(j.r||0),G:fmt(j.G||0),blocks:d.bloqueos,pos:'('+(j.x2||0)+', '+(j.y2||0)+')',action:j.accion||'—',budget:A?n+' de '+A[3]+' pasos':'Pasos usados',percent:pct+' %',facts:j.fin?'Paquete entregado en (8, 5)':j.carga2?'En tránsito · Destino (8, 5)':'Pendiente de recogida · Destino (2, 1)',event:j.evento||''}
+for(let k in labels)$(k).textContent=labels[k];$('bar').style.width=pct+'%';graph(d.total)}
+window.onresize=()=>graph(last?.total||[]);graph([])
+function local(){
+const name=new URLSearchParams(location.search).get('name')||'AGV-01'
+const url=new URL(location.href);url.protocol=location.protocol==='https:'?'wss:':'ws:';url.pathname=url.pathname.split('/robot_windows/')[0]+'/';url.search=''
+const ws=new WebSocket(url)
+bridge={send:m=>{if(ws.readyState===1)ws.send('robot:'+name+':'+m)}}
+ws.onopen=()=>{bridge.send('init robot window');send('sync')}
+ws.onmessage=e=>{for(const l of e.data.split(/\r?\n/))if(l.startsWith('robot:')){let d=JSON.parse(l.slice(6));if(d.name===name)receive(d.message)}}
+ws.onclose=()=>{$('msg').textContent='Abre de nuevo el panel desde el robot.'}
+}
+async function init(){
+if(location.protocol==='file:'){$('link').textContent='Sin conexión';$('msg').textContent='Abre Almacen.wbt en Webots, pulsa Play y haz doble clic en el robot.';return}
+try{
+const m=await Promise.race([import('https://cyberbotics.com/wwi/R2027a/RobotWindow.js'),new Promise((_,reject)=>setTimeout(reject,2200))])
+window.robotWindow=bridge=new m.default();bridge.receive=receive;send('sync')
+}catch{local()}
+setInterval(()=>{if(Date.now()-seen>3500){$('link').textContent='Sin actualización';$('msg').textContent='Si Webots está en pausa, pulsa Play para actualizar los datos.';}if(Date.now()-seen>900)send('sync')},1200)}
+init()
+</script></body></html>
